@@ -33,15 +33,6 @@ except ImportError:
     TEMPERATURE = 0
     MAX_RESPONSE_SENTENCES = 5
     DEBUG = False
-    PROMPT_TEMPLATE = """Answer the question based ONLY on the context below.
-For every fact, you MUST cite the Page Number found in the metadata.
-Try to answer in a concise manner. No more than {max_sentences} sentences.
-
-Context:
-{context}
-
-Question: {input}
-Answer:"""
 
 
 class LeaseRAG:
