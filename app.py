@@ -67,25 +67,43 @@ st.markdown('<div class="sub-header">AI-Powered Lease Agreement Analyzer with Hy
 with st.sidebar:
     st.header("📁 Upload Lease")
     
-    # API Key input
-    api_key = st.text_input(
-        "OpenAI API Key",
-        type="password",
-        help="Enter your OpenAI API key. Get one at https://platform.openai.com/api-keys"
+    # LLM provider selection
+    llm_provider = st.radio(
+        "LLM Provider",
+        options=["OpenAI", "Gemini"],
+        horizontal=True,
+        help="Choose which LLM to use for answering questions after retrieval"
     )
-    
-    if api_key:
-        os.environ['OPENAI_API_KEY'] = api_key
-    
+
+    # Show only the relevant API key input
+    openai_api_key = None
+    gemini_api_key = None
+    if llm_provider == "OpenAI":
+        openai_api_key = st.text_input(
+            "OpenAI API Key",
+            type="password",
+            help="Get one at https://platform.openai.com/api-keys"
+        )
+        if openai_api_key:
+            os.environ['OPENAI_API_KEY'] = openai_api_key
+    else:
+        gemini_api_key = st.text_input(
+            "Gemini API Key",
+            type="password",
+            help="Get one at https://aistudio.google.com/app/apikey"
+        )
+
+    keys_ready = openai_api_key or gemini_api_key
+
     # File uploader
     uploaded_file = st.file_uploader(
         "Choose a PDF file",
         type=['pdf'],
         help="Upload a lease agreement PDF (max 200MB)"
     )
-    
+
     # Process PDF button
-    if uploaded_file and api_key:
+    if uploaded_file and keys_ready:
         if st.button("🚀 Process Lease"):
             with st.spinner("Processing your lease agreement..."):
                 try:
@@ -93,24 +111,31 @@ with st.sidebar:
                     with tempfile.NamedTemporaryFile(delete=False, suffix='.pdf') as tmp_file:
                         tmp_file.write(uploaded_file.getvalue())
                         tmp_path = tmp_file.name
-                    
+
                     # Initialize RAG system
-                    st.session_state.rag_system = LeaseRAG(tmp_path)
+                    st.session_state.rag_system = LeaseRAG(
+                        tmp_path,
+                        llm_provider=llm_provider.lower(),
+                        gemini_api_key=gemini_api_key
+                    )
                     st.session_state.pdf_processed = True
                     st.session_state.chat_history = []
-                    
+
                     # Clean up temp file
                     os.unlink(tmp_path)
-                    
+
                     st.success("✅ Lease processed successfully!")
                     st.info(f"📊 Created {st.session_state.rag_system.num_chunks} chunks from your lease")
-                    
+
                 except Exception as e:
                     st.error(f"❌ Error processing lease: {str(e)}")
                     st.session_state.pdf_processed = False
-    
-    elif uploaded_file and not api_key:
-        st.warning("⚠️ Please enter your OpenAI API key to process the lease.")
+
+    elif uploaded_file and not keys_ready:
+        if llm_provider == "Gemini":
+            st.warning("⚠️ Please enter your Gemini API key.")
+        else:
+            st.warning("⚠️ Please enter your OpenAI API key.")
     
     # Info section
     st.markdown("---")
@@ -154,13 +179,14 @@ if not st.session_state.pdf_processed:
     with col2:
         st.info("""
         ### 👋 Welcome to LeaseLooker!
-        
+
         Get started by:
-        1. 🔑 Entering your OpenAI API key in the sidebar
-        2. 📄 Uploading a lease agreement PDF
-        3. 🚀 Clicking "Process Lease"
-        4. 💬 Asking questions about your lease
-        
+        1. 🤖 Selecting your LLM provider (OpenAI or Gemini) in the sidebar
+        2. 🔑 Entering your API key(s) in the sidebar
+        3. 📄 Uploading a lease agreement PDF
+        4. 🚀 Clicking "Process Lease"
+        5. 💬 Asking questions about your lease
+
         **Powered by Hybrid RAG Technology**
         - Combines semantic understanding with keyword matching
         - Provides accurate answers with page citations

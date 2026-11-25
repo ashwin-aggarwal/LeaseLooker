@@ -7,6 +7,7 @@ import os
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_community.retrievers import BM25Retriever
 from langchain_classic.retrievers import EnsembleRetriever
@@ -50,26 +51,35 @@ class LeaseRAG:
     Combines FAISS (semantic search) and BM25 (keyword search) for optimal retrieval.
     """
     
-    def __init__(self, pdf_path: str, chunk_size: int = None, chunk_overlap: int = None):
+    def __init__(self, pdf_path: str, chunk_size: int = None, chunk_overlap: int = None,
+                 llm_provider: str = "openai", gemini_api_key: str = None):
         """
         Initialize the LeaseRAG system.
-        
+
         Args:
             pdf_path: Path to the PDF lease document
             chunk_size: Size of text chunks (default from config)
             chunk_overlap: Overlap between chunks (default from config)
+            llm_provider: LLM to use for answering — "openai" or "gemini"
+            gemini_api_key: Google Gemini API key (required when llm_provider="gemini")
         """
         self.pdf_path = pdf_path
         self.chunk_size = chunk_size or CHUNK_SIZE
         self.chunk_overlap = chunk_overlap or CHUNK_OVERLAP
+        self.llm_provider = llm_provider
+        self.gemini_api_key = gemini_api_key
         self.chunks = None
         self.hybrid_retriever = None
         self.retriever_chain = None
         self.num_chunks = 0
-        
-        # Verify API key
-        if not os.environ.get('OPENAI_API_KEY'):
-            raise ValueError("OPENAI_API_KEY environment variable not set")
+
+        # Verify API keys
+        if llm_provider == "gemini":
+            if not gemini_api_key:
+                raise ValueError("Gemini API key required when llm_provider='gemini'")
+        else:
+            if not os.environ.get('OPENAI_API_KEY'):
+                raise ValueError("OPENAI_API_KEY environment variable not set")
         
         # Initialize the system
         self._load_and_chunk_document()
@@ -93,6 +103,19 @@ class LeaseRAG:
             add_start_index=True
         )
         self.chunks = text_splitter.split_documents(pages)
+
+        # Normalize Unicode characters to ASCII-safe equivalents so that
+        # embedding APIs that serialize as ASCII don't fail on curly quotes,
+        # em-dashes, and other common PDF artifacts.
+        if self.llm_provider == "gemini":
+            import unicodedata
+            for chunk in self.chunks:
+                chunk.page_content = (
+                    unicodedata.normalize("NFKD", chunk.page_content)
+                    .encode("ascii", errors="ignore")
+                    .decode("ascii")
+                )
+
         self.num_chunks = len(self.chunks)
         
         if DEBUG:
@@ -106,10 +129,14 @@ class LeaseRAG:
         # Semantic Search with FAISS
         if DEBUG:
             print("  - Creating FAISS vector store...")
-        vectorstore = FAISS.from_documents(
-            self.chunks, 
-            OpenAIEmbeddings()
-        )
+        if self.llm_provider == "gemini":
+            embeddings = GoogleGenerativeAIEmbeddings(
+                model="models/embedding-001",
+                google_api_key=self.gemini_api_key
+            )
+        else:
+            embeddings = OpenAIEmbeddings()
+        vectorstore = FAISS.from_documents(self.chunks, embeddings)
         faiss_retriever = vectorstore.as_retriever(search_kwargs={"k": NUM_CHUNKS})
         
         # Keyword Search with BM25
@@ -148,7 +175,14 @@ Answer:"""
         prompt = ChatPromptTemplate.from_template(template)
         
         # Create LLM
-        llm = ChatOpenAI(model_name=MODEL_NAME, temperature=TEMPERATURE)
+        if self.llm_provider == "gemini":
+            llm = ChatGoogleGenerativeAI(
+                model="gemini-1.5-flash",
+                temperature=TEMPERATURE,
+                google_api_key=self.gemini_api_key
+            )
+        else:
+            llm = ChatOpenAI(model_name=MODEL_NAME, temperature=TEMPERATURE)
         
         # Creating Document Chain for the LLM to process the text
         document_chain = create_stuff_documents_chain(llm, prompt)
