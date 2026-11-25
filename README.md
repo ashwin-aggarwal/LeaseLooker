@@ -1,12 +1,12 @@
 # LeaseLooker 🏠
 
-AI-Powered Lease Agreement Analyzer using Hybrid RAG (Retrieval-Augmented Generation)
+AI-powered lease agreement analyzer using hybrid RAG (Retrieval-Augmented Generation). It runs on free local models through Ollama by default, with OpenAI as an option if you bring your own key.
 
 ## 🎯 What It Does
 
-Upload your lease PDF, ask questions in plain English, get instant answers with page citations. No more scrolling through pages to find what you need!
+Upload your lease PDF, ask questions in plain English, and get answers with page citations.
 
-**Example Questions:**
+**Example questions:**
 - "How much is the rent?"
 - "Can I have pets?"
 - "What are the late fees?"
@@ -36,13 +36,15 @@ Upload your lease PDF, ask questions in plain English, get instant answers with 
     └────┬─────┘
          ▼
 ┌─────────────────┐
-│ Ensemble (Top 3)│
+│ Ensemble        │
+│ (top 3 each,    │
+│  up to 6 chunks)│
 └────────┬────────┘
          │
          ▼
 ┌─────────────────┐
-│  GPT-3.5-Turbo  │
-│   + Context     │
+│ LLM + Context   │
+│ (Ollama/OpenAI) │
 └────────┬────────┘
          │
          ▼
@@ -53,117 +55,129 @@ Upload your lease PDF, ask questions in plain English, get instant answers with 
 
 ### How Hybrid RAG Works
 
-**FAISS (70%)** - Semantic search that understands meaning
-- "monthly payment" → finds rent information
-- Uses AI embeddings to understand context
+**FAISS (70%)**: semantic search over embeddings, so "monthly payment" can find the rent clause.
 
-**BM25 (30%)** - Keyword search for exact matches  
-- "deposit" → finds all deposit mentions
-- Traditional but precise
+**BM25 (30%)**: keyword search for exact terms such as "deposit".
 
-**Combined** - Best of both worlds!
-- Get accurate answers even with different wording
-- Never miss important exact terms
+Each retriever returns its top 3 chunks. The two lists are merged, so the model sees at most 6 chunks, each tagged with its page number.
 
 ## 🚀 Quick Start
 
-### Option 1: Run Locally
+### 1. Install Ollama and pull the models
+
+Install Ollama from [ollama.com](https://ollama.com/download), then pull the two models LeaseLooker uses:
 
 ```bash
-# Clone the repo
+ollama pull llama3.1:8b        # answers questions (about 5 GB)
+ollama pull nomic-embed-text   # embeddings for semantic search
+```
+
+Ollama must be running (`ollama serve`, or the desktop app) at `http://localhost:11434`.
+
+### 2. Run the app
+
+```bash
 git clone https://github.com/ashwin-aggarwal/LeaseLooker.git
 cd LeaseLooker
 
-# Install dependencies
+python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 
-# Run the app
-streamlit run app_simple.py
+streamlit run app.py
 ```
 
-Open http://localhost:8501 and start analyzing!
+Open http://localhost:8501, upload a lease PDF, click "Process Lease", and ask questions.
 
-### Option 2: Deploy to Cloud (FREE!)
+### Using OpenAI instead
 
-[![Deploy to Streamlit Cloud](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io)
+Pick "OpenAI (your own key)" in the sidebar and paste your key. The key is used for that session only and is not stored. OpenAI usage is billed to your account. To make OpenAI the default, set `PROVIDER = "openai"` in `config.py` or the `PROVIDER` environment variable.
 
-1. Fork this repo
-2. Go to [share.streamlit.io](https://share.streamlit.io)
-3. Click "New app" → Select your repo
-4. Set main file to `app_simple.py`
-5. Deploy!
+### Docker
 
-See [DEPLOY_STREAMLIT_CLOUD.md](DEPLOY_STREAMLIT_CLOUD.md) for detailed instructions.
-
-### Option 3: Docker
+The container runs the Streamlit app and talks to the Ollama running on your host machine at `host.docker.internal:11434`.
 
 ```bash
-# Build and run
-docker-compose up
-
-# Or manually
-docker build -t leaselooker .
-docker run -p 8501:8501 -e OPENAI_API_KEY='your-key' leaselooker
+docker compose up --build
 ```
+
+Then open http://localhost:8501. Ollama still needs to be installed and running on the host with both models pulled. If the container cannot reach Ollama on Linux, start Ollama with `OLLAMA_HOST=0.0.0.0` so it listens beyond localhost.
 
 ## 📦 Features
 
-- ✅ **Hybrid RAG** - Combines FAISS semantic search (70%) + BM25 keyword search (30%)
-- ✅ **Smart Chunking** - Intelligent text splitting with context preservation
-- ✅ **Page Citations** - Every answer includes source page numbers
-- ✅ **Simple UI** - Clean, intuitive Streamlit interface
-- ✅ **No Storage** - Files processed in memory, not saved
-- ✅ **Fast** - 2-5 seconds to process typical lease, 1-3 seconds per query
+- **Hybrid RAG**: FAISS semantic search (70%) plus BM25 keyword search (30%)
+- **Local by default**: generation and embeddings run through Ollama, with no API key and no per-query cost
+- **Provider switch**: `PROVIDER = "ollama" | "openai"` in `config.py`
+- **Page citations**: each retrieved chunk carries its page number into the prompt
+- **Simple UI**: one Streamlit app
+- **No storage**: the uploaded PDF is written to a temporary file for parsing and deleted afterwards
 
-## 💡 Usage
-
-1. **Enter your OpenAI API key** (in sidebar)
-2. **Upload a lease PDF** (drag & drop)
-3. **Click "Process Lease"**
-4. **Ask questions!**
-
-The system will:
-- Find relevant sections in your lease
-- Generate clear answers
-- Show you exactly where it found the information
-
-## 🧪 Example
+## 🧪 Command-line use
 
 ```bash
-# Test the RAG system directly
+# Ask one question
+python LeaseRAG.py ./data/Lease2.pdf "How much is the rent?"
+
+# Run a few sample questions, or chat interactively
+python Testrag.py ./data/Lease2.pdf
+python Testrag.py ./data/Lease2.pdf --interactive
+
+# Print the full response structure for debugging
 python debug_query.py ./data/Lease2.pdf "How much is the rent?"
 ```
 
-Output:
-```
-Answer: The rent is TWENTY-TWO THOUSAND PESOS (PhP22,000.00) per month. (Page 4)
+## 📊 Evaluation
 
-Sources (5 found):
-[Source 1] Page 1: The next monthly payment for the house rental...
+All numbers below come from `eval/results.md`, which is generated by the scripts in `eval/`. Everything ran locally; no paid API was called.
+
+### RAGAS
+
+**Not run yet.** `eval/run_ragas.py` is ready, but the generator and judge model (`llama3.1:8b`) was not available in Ollama when this section was written, so there are no scores to report. Run `python eval/run_ragas.py` and copy the means, the model names and the excluded-row count from `eval/results.md` into this section.
+
+### Token savings (character-count estimate)
+
+These figures are **estimates from character counts (tokens = characters / 4)**, not tokenizer or billing measurements. They compare the RAG prompt with the same prompt carrying the full lease text, for every question in `eval/qa_set.json`. Retrieval for this estimate uses BM25 only, so no embedding calls are made.
+
+| Lease | Full-lease prompt (est. tokens) | RAG prompt, BM25 top 3 | Mean reduction (BM25 top 3) | Worst-case reduction (6-chunk bound) |
+|---|---|---|---|---|
+| `data/Lease1.pdf` (6 pages) | 5382 | 218 | 95.9% | 91.3% |
+| `data/Lease2.pdf` (5 pages) | 3065 | 218 | 92.9% | 84.7% |
+
+The worst case fills the prompt with the 6 longest chunks in the lease, which is the most the hybrid retriever can return. Both leases are short, and the saving grows with document length because the RAG prompt stays about the same size.
+
+### Reproducing
+
+```bash
+pip install -r requirements-eval.txt
+
+python eval/check_qa_set.py   # confirms every ground truth quote is on the stated page
+python eval/token_cost.py     # no model calls
+python eval/run_ragas.py      # needs Ollama with both models pulled
 ```
+
+`eval/qa_set.json` holds 30 question and ground-truth pairs (15 per lease), each with a page number and a verbatim evidence quote from that page.
 
 ## 📁 Project Structure
 
 ```
 LeaseLooker/
-├── app_simple.py          # Main Streamlit app (recommended)
-├── app.py                 # Advanced UI version
-├── lease_rag.py          # Core hybrid RAG system
-├── config.py             # Configuration settings
-├── requirements.txt      # Python dependencies
-├── Dockerfile            # Docker container
-├── docker-compose.yml    # Docker setup
-│
-├── tests/
-│   ├── test_rag.py       # Automated tests
-│   ├── debug_query.py    # Debug utility
-│   └── test_components.py # Component tests
-│
-└── docs/
-    ├── QUICKSTART.md
-    ├── TROUBLESHOOTING.md
-    ├── DEPLOYMENT.md
-    └── DEPLOY_STREAMLIT_CLOUD.md
+├── app.py                 # Streamlit app
+├── LeaseRAG.py            # Core hybrid RAG system
+├── config.py              # Provider, models, chunking, prompt
+├── Testrag.py             # Sample-question and interactive test script
+├── debug_query.py         # Debug utility
+├── requirements.txt       # App dependencies
+├── requirements-eval.txt  # Extra dependencies for the evaluation
+├── Dockerfile
+├── docker-compose.yml
+├── data/                  # Two sample leases
+└── eval/
+    ├── qa_set.json        # 30 questions with ground truth and page numbers
+    ├── check_qa_set.py    # Verifies the ground truth against the PDFs
+    ├── run_ragas.py       # RAGAS evaluation on local models
+    ├── token_cost.py      # Token saving estimate
+    ├── results.csv        # Per-question RAGAS scores
+    ├── token_cost.csv     # Per-question token estimates
+    └── results.md         # Summary of both
 ```
 
 ## 🔧 Configuration
@@ -171,60 +185,44 @@ LeaseLooker/
 Edit `config.py` to customize:
 
 ```python
-# Adjust chunk size
-CHUNK_SIZE = 250  # Characters per chunk
+PROVIDER = "ollama"          # or "openai"
+OLLAMA_MODEL = "llama3.1:8b"
+OLLAMA_EMBEDDING_MODEL = "nomic-embed-text"
 
-# Change retrieval weights
-BM25_WEIGHT = 0.3  # Keyword search (30%)
-FAISS_WEIGHT = 0.7 # Semantic search (70%)
+CHUNK_SIZE = 250             # characters per chunk
+BM25_WEIGHT = 0.3            # keyword search
+FAISS_WEIGHT = 0.7           # semantic search
 
-# Use different model
-MODEL_NAME = "gpt-4"  # More powerful but slower/expensive
+MODEL_NAME = "gpt-3.5-turbo" # used only when PROVIDER == "openai"
 ```
+
+`PROVIDER`, `OLLAMA_BASE_URL`, `OLLAMA_MODEL` and `OLLAMA_EMBEDDING_MODEL` can also be set as environment variables.
 
 ## 🛠️ Tech Stack
 
 - **Frontend:** Streamlit
-- **RAG Framework:** LangChain (with langchain_classic)
-- **Vector Store:** FAISS
-- **Keyword Search:** BM25 (rank-bm25)
-- **LLM:** OpenAI GPT-3.5-Turbo
-- **PDF Processing:** PyPDF
-
-## 💰 Cost Estimate
-
-Based on OpenAI pricing:
-- Processing a 20-page lease: ~$0.05
-- Each question: ~$0.01
-- **Typical session: $0.10-0.25**
-
-Very affordable! Users can enter their own API keys.
+- **RAG framework:** LangChain (with langchain_classic)
+- **Vector store:** FAISS
+- **Keyword search:** BM25 (rank-bm25)
+- **LLM and embeddings:** Ollama (llama3.1:8b, nomic-embed-text) by default; OpenAI optional
+- **Evaluation:** RAGAS
+- **Packaging:** Docker, Docker Compose
+- **PDF processing:** PyPDF
 
 ## 🐛 Troubleshooting
 
-### "ModuleNotFoundError: langchain_classic"
+**"Connection refused" or the lease will not process.** Ollama is not running, or a model is missing. Run `ollama list` and check that `llama3.1:8b` and `nomic-embed-text` are both there.
+
+**"ModuleNotFoundError: langchain_classic"**
 ```bash
 pip install langchain_classic
 ```
 
-### "Error processing lease"
-Check [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for solutions.
-
-### Run diagnostics
-```bash
-python test_components.py
-```
-
-## 📚 Documentation
-
-- **[QUICKSTART.md](QUICKSTART.md)** - Get started in 5 minutes
-- **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - Common issues & solutions
-- **[DEPLOY_STREAMLIT_CLOUD.md](DEPLOY_STREAMLIT_CLOUD.md)** - Free cloud deployment
-- **[DEPLOYMENT.md](DEPLOYMENT.md)** - AWS, Docker, and other options
+**Answers are slow.** Local generation speed depends on your hardware. A smaller model can be set with `OLLAMA_MODEL`.
 
 ## 🤝 Contributing
 
-Contributions welcome! Please:
+Contributions welcome:
 1. Fork the repo
 2. Create a feature branch
 3. Make your changes
@@ -232,24 +230,17 @@ Contributions welcome! Please:
 
 ## 📄 License
 
-MIT License - see LICENSE file for details
+MIT License. See [LICENSE](LICENSE).
 
 ## 🙏 Acknowledgments
 
 Built with:
-- [LangChain](https://langchain.com/) - RAG framework
-- [FAISS](https://github.com/facebookresearch/faiss) - Vector similarity search
-- [Streamlit](https://streamlit.io/) - Web interface
-- [OpenAI](https://openai.com/) - Language models
+- [LangChain](https://langchain.com/) for the RAG framework
+- [FAISS](https://github.com/facebookresearch/faiss) for vector similarity search
+- [Ollama](https://ollama.com/) for local models
+- [RAGAS](https://docs.ragas.io/) for evaluation
+- [Streamlit](https://streamlit.io/) for the web interface
 
 ## 🔗 Links
 
-- **Live Demo:** (Deploy to get your link!)
-- **Report Issues:** [GitHub Issues](https://github.com/ashwin-aggarwal/LeaseLooker/issues)
-- **Discussions:** [GitHub Discussions](https://github.com/ashwin-aggarwal/LeaseLooker/discussions)
-
----
-
-**Made with ❤️ for renters everywhere**
-
-Star ⭐ this repo if you find it helpful!
+- **Report issues:** [GitHub Issues](https://github.com/ashwin-aggarwal/LeaseLooker/issues)
