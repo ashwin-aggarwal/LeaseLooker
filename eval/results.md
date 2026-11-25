@@ -23,3 +23,32 @@ Each row compares the RAG prompt with the same prompt carrying the full lease te
 
 Per-question numbers: `eval/token_cost.csv`.
 <!-- token-cost:end -->
+
+<!-- ragas:start -->
+## RAGAS scores
+
+Run date: 2026-11-25. Everything ran locally through Ollama; no paid API was called.
+
+| Role | Model |
+|---|---|
+| Generator (answers the question) | `llama3.1:8b` via Ollama |
+| Judge (RAGAS scoring) | `llama3.1:8b` via Ollama |
+| Embeddings (retrieval and answer_relevancy) | `nomic-embed-text` via Ollama |
+
+Retrieval: hybrid BM25 (0.3) + FAISS (0.7), top 3 from each, chunk size 250 characters, overlap 50.
+
+Questions: 30 from `eval/qa_set.json`. Scored on all four metrics: 30. **Excluded: 0.**
+
+| Metric | Mean over the 30 fully scored rows | Rows where this metric failed |
+|---|---|---|
+| faithfulness | 0.849 | 0 |
+| answer_relevancy | 0.900 | 0 |
+| context_precision | 0.879 | 0 |
+| context_recall | 0.875 | 0 |
+
+A row is excluded from every mean if any one of its four metrics could not be scored (RAGAS could not parse the judge's output, or the judge call errored or timed out).
+
+Caveats: the generator and the judge are the same small local model unless a different `--judge-model` is named above, so the judge is not independent, and an 8B model is a weaker judge than the large hosted models RAGAS is usually run with. The question set is small and covers two leases. Treat these as indicative, not as a benchmark.
+
+Per-question scores: `eval/results.csv`. Raw answers and retrieved contexts: `eval/answers.json`.
+<!-- ragas:end -->
