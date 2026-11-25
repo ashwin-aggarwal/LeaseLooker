@@ -5,7 +5,8 @@ Run this to verify your installation and test the hybrid RAG
 
 import os
 import sys
-from lease_rag import LeaseRAG
+from LeaseRAG import LeaseRAG
+from config import PROVIDER
 
 
 def test_rag_system(pdf_path: str):
@@ -20,15 +21,14 @@ def test_rag_system(pdf_path: str):
     print("LEASELOOKER - HYBRID RAG TEST")
     print("=" * 70)
     
-    # Check API key
-    if not os.environ.get('OPENAI_API_KEY'):
+    # The OpenAI provider needs a key; the default Ollama provider does not
+    print(f"\n🔌 Provider: {PROVIDER}")
+    if PROVIDER == "openai" and not os.environ.get('OPENAI_API_KEY'):
         print("\n❌ ERROR: OPENAI_API_KEY not set!")
         print("\nPlease set your API key:")
         print("  export OPENAI_API_KEY='sk-...'  # Linux/Mac")
         print("  set OPENAI_API_KEY=sk-...       # Windows")
         sys.exit(1)
-    
-    print("\n✅ API Key found")
     
     # Initialize RAG system
     print(f"\n📄 Loading lease: {pdf_path}")
@@ -145,8 +145,8 @@ def interactive_mode(pdf_path: str):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Usage:")
-        print("  python test_rag.py <pdf_path>              # Run automated tests")
-        print("  python test_rag.py <pdf_path> --interactive # Interactive Q&A")
+        print("  python Testrag.py <pdf_path>              # Run automated tests")
+        print("  python Testrag.py <pdf_path> --interactive # Interactive Q&A")
         sys.exit(1)
     
     pdf_path = sys.argv[1]
