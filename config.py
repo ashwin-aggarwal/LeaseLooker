@@ -3,6 +3,25 @@ Configuration file for LeaseLooker RAG System
 Modify these settings to customize behavior
 """
 
+import os
+
+# ====================================
+# PROVIDER
+# ====================================
+
+# Which backend supplies the chat model and the embeddings.
+#   "ollama" - local, free models served by Ollama (default)
+#   "openai" - OpenAI API; needs your own key (entered in the app sidebar
+#              or set as OPENAI_API_KEY)
+# Can be overridden with the PROVIDER environment variable.
+PROVIDER = os.environ.get("PROVIDER", "ollama")
+
+# Ollama settings (used when PROVIDER == "ollama")
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.1:8b")
+OLLAMA_EMBEDDING_MODEL = os.environ.get("OLLAMA_EMBEDDING_MODEL", "nomic-embed-text")
+OLLAMA_NUM_CTX = 8192  # context window requested from Ollama, in tokens
+
 # ====================================
 # DOCUMENT PROCESSING SETTINGS
 # ====================================
@@ -29,7 +48,7 @@ FAISS_WEIGHT = 0.7  # Semantic search weight
 # LLM SETTINGS
 # ====================================
 
-# Model configuration
+# OpenAI chat model (used when PROVIDER == "openai")
 MODEL_NAME = "gpt-3.5-turbo"  # Options: gpt-3.5-turbo, gpt-4, gpt-4-turbo
 TEMPERATURE = 0  # 0 = deterministic, 1 = creative
 
@@ -49,6 +68,11 @@ Context:
 
 Question: {input}
 Answer:"""
+
+# How each retrieved chunk is written into {context}. The page number has to
+# be part of the text, otherwise the model has nothing to cite.
+DOCUMENT_TEMPLATE = "[Page {page_number}]\n{page_content}"
+DOCUMENT_SEPARATOR = "\n\n"
 
 # ====================================
 # STREAMLIT UI SETTINGS
@@ -84,7 +108,7 @@ SAMPLE_QUESTIONS = [
 # ADVANCED SETTINGS
 # ====================================
 
-# Embedding model
+# OpenAI embedding model (used when PROVIDER == "openai")
 EMBEDDING_MODEL = "text-embedding-ada-002"
 
 # Timeout settings
