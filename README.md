@@ -2,6 +2,8 @@
 
 AI-powered lease agreement analyzer using hybrid RAG (Retrieval-Augmented Generation). It runs on free local models through Ollama by default, with OpenAI as an option if you bring your own key.
 
+![LeaseLooker demo: upload a lease, ask a question, get an answer with its page citation](assets/leaselooker-demo.gif)
+
 ## 🎯 What It Does
 
 Upload your lease PDF, ask questions in plain English, and get answers with page citations.
