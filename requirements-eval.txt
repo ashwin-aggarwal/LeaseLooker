@@ -1,0 +1,5 @@
+# Extra packages for eval/run_ragas.py (not needed to run the app)
+-r requirements.txt
+ragas>=0.4.0,<0.5
+datasets>=2.0.0
+pandas>=2.0.0

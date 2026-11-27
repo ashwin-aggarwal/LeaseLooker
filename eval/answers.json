@@ -1,0 +1,533 @@
+[
+  {
+    "id": "L1-01",
+    "lease": "data/Lease1.pdf",
+    "page": 1,
+    "question": "Who are the parties to this rental agreement?",
+    "ground_truth": "The agreement is between PROSPER 4 LESS, LLC, referred to as Management, and Jose Luis Salcido, referred to as Resident.",
+    "evidence": "is between PROSPER 4 LESS,LLC",
+    "answer": "The parties to this rental agreement are PROSPER 4 LESS, LLC (Management) and Jose Luis Salcido (Resident). (Page 1)",
+    "contexts": [
+      "[Page 4]\n. If this Agreement is not signed by all the Residents named herein and/or on rental application, the one(s) signing warrants that he or she has the authority and is acting as agent to sign for the other",
+      "[Page 1]\nSTANDARD REAL ESTATE RENTAL AGREEMENT This Agreement made this 11 day of December, 2008, is between PROSPER 4 LESS,LLC ___________  (hereinafter referred to as \"Management\") and Jose Luis Salcido owner(hereinafter referred to as \"Resident\")",
+      "[Page 3]\n. RENTERS INSURANCE: Resident agrees to purchase comprehensive insurance, known as a Renter's Insurance Policy, against all perils, including but not limited to insurance on personal property or property of other persons from protection of loss due",
+      "[Page 4]\n. Tenats Acknowledge that only the Land is being IN WITNESS WHEREOF, the parties hereto have caused these presents to be signed in person or by a person duly authorized, the day and year above written",
+      "[Page 3]\n. Resident shall be obligated to pay based on the balance of the rental agreement or the early termination requirement, whichever is greater"
+    ],
+    "generation_error": null,
+    "generation_seconds": 4.3
+  },
+  {
+    "id": "L1-02",
+    "lease": "data/Lease1.pdf",
+    "page": 1,
+    "question": "In which city, state and zip code is the rented property located?",
+    "ground_truth": "The property is on Mossdale Blvd. in Lancaster, California, zip code 93535.",
+    "evidence": "MOSSDALE BLVD.LANCASTER, State: California, Zip: 93535",
+    "answer": "The rented property is located in Lancaster, California, 93535. (Page 1)",
+    "contexts": [
+      "[Page 1]\n. Management rents to Resident, and Resident rents from Management, property located at: Addressl6714 MOSSDALE BLVD.LANCASTER, State: California, Zip: 93535, the full legal description of which is the same as recorded with the Clerk of the Superior",
+      "[Page 4]\n. (a) If to Resident, to the Property or the last known address of Resident; (b) If to Management, to the address as contained in Paragraph 3. 22",
+      "[Page 1]\nSTANDARD REAL ESTATE RENTAL AGREEMENT This Agreement made this 11 day of December, 2008, is between PROSPER 4 LESS,LLC ___________  (hereinafter referred to as \"Management\") and Jose Luis Salcido owner(hereinafter referred to as \"Resident\")",
+      "[Page 1]\n. If Resident repair responsibilities conflict with any state laws to the contrary, Resident expressly agrees to fully waive and relinquish any protections so provided",
+      "[Page 3]\nfor the balance of the term exceeds the amount of such rental loss which Resident proves could be reasonably avoided"
+    ],
+    "generation_error": null,
+    "generation_seconds": 2.4
+  },
+  {
+    "id": "L1-03",
+    "lease": "data/Lease1.pdf",
+    "page": 1,
+    "question": "What monthly dollar amount does the term clause state, and on what date does the term begin?",
+    "ground_truth": "The term clause states $700.00 per month, beginning on December 15, 2008.",
+    "evidence": "shall be for $700.00 Dollars per months beginning on the 15 day of DECEMBER, 2008",
+    "answer": "According to the context, the term clause states that the monthly dollar amount is $700.00 (Page 1). The term begins on December 15, 2008 (Page 1).",
+    "contexts": [
+      "[Page 1]\n. TERM: The initial term of this Agreement shall be for $700.00 Dollars per months beginning on the 15 day of DECEMBER, 2008.",
+      "[Page 3]\nthe same term, but shall be construed as a month to month tenancy in accordance with the terms hereof, as applicable, and Rental Rate shall be charged at a rate 50% higher than the Rental Rate as contained in Paragraph 3 hereinabove",
+      "[Page 1]\n. Occupancy by guests staying over 14 days will be considered in violation of this agreement and additional monthly rent of $100.00 per person shall be due, chargeable from the beginning date of this Agreement, unless prior written consent is given",
+      "[Page 3]\nfor the balance of the term exceeds the amount of such rental loss which Resident proves could be reasonably avoided",
+      "[Page 3]\nrecovering the Property, and including the worth at the time of termination, or at the time of an award should a suit be instituted to enforce this provision, of the amount by which the unpaid rent for the balance of the term exceeds the amount of"
+    ],
+    "generation_error": null,
+    "generation_seconds": 6.2
+  },
+  {
+    "id": "L1-04",
+    "lease": "data/Lease1.pdf",
+    "page": 1,
+    "question": "How many days does the Resident have to complete the Move-In Inspection Form?",
+    "ground_truth": "The Resident must complete the Move-In Inspection Form within seven (7) days of taking possession and return a signed copy to Management.",
+    "evidence": "complete said form within seven (7) days of taking possession",
+    "answer": "According to the context, the Resident has 7 days to complete the Move-In Inspection Form (Page 1).",
+    "contexts": [
+      "[Page 1]\n. Resident acknowledges receipt of the \"Move-In Inspection Form\" and accepts the responsibility to complete said form within seven (7) days of taking possession and return a completed, signed copy to Management",
+      "[Page 1]\n. CONDITION: Resident accepts Property in its present \"AS-IS\" condition and acknowledges that Resident has received a list of any existing damages to Property, been given the right to inspect same, and has approved said list except as previously",
+      "[Page 3]\n. Should Resident determine that the levels of lead, asbestos, mold and/or radon are unacceptable to Resident, Resident may void this Agreement prior to taking possession of Property, but not later than three (3) days after entering into this",
+      "[Page 3]\nshall have the right, without notice, to obtain an injunction to stop removal as Management has an attachment interest in the personal belongings of the non-paying Resident",
+      "[Page 2]\n. If not cared for, Management has the right to have this done professionally and Resident herewith agrees to pay the cost for same. (n) Gutters: Resident shall have gutters cleaned each fall or as needed"
+    ],
+    "generation_error": null,
+    "generation_seconds": 4.9
+  },
+  {
+    "id": "L1-05",
+    "lease": "data/Lease1.pdf",
+    "page": 1,
+    "question": "Who is responsible for maintenance and repairs of the premises?",
+    "ground_truth": "The Resident is responsible, at their own expense. Management is not responsible for maintenance and repairs during the term, because it grants a rental discount in exchange.",
+    "evidence": "Management shall NOT be responsible for maintenance and repairs of the premises",
+    "answer": "According to the context, the Resident is responsible for maintenance and repairs of the premises, as stated on Page 1. The Resident acknowledges that the premises are in good order and repair (Page 1), and is responsible for maintaining the premises in a clean and sanitary manner (Page 1). Additionally, the Resident is responsible for payment of all utilities, which includes maintenance-related costs (Page 2). Management is only responsible for maintenance and repairs if otherwise provided for in the Agreement (Page 1).",
+    "contexts": [
+      "[Page 1]\n. or have performed, minor maintenance and repairs on the dwelling, therefore Management shall NOT be responsible for maintenance and repairs of the premises during the term of this Agreement or any extensions, unless otherwise provided for herein",
+      "[Page 1]\n. 3. MAINTENANCE, REPAIRS: Resident acknowledges that the premises are in good order and repair, unless otherwise indicated herein",
+      "[Page 1]\n. Resident shall, at his own expense, and at all times, maintain the premises in a clean and sanitary manner, including all equipment and appliances therein and shall surrender the same, at the termination hereof, in as good condition as received,",
+      "[Page 2]\n(b) Utilities: Resident is responsible for payment of all utilities, to include water, sewage, garbage collection, cable TV, electricity, gas, local telephone service; even if the bills remain in Management's name",
+      "[Page 3]\n. There shall be no renewal of this Agreement by operation of law. 13. RIGHT OF ACCESS: Management may enter the Properly without notice to Resident for inspection and maintenance during reasonable hours"
+    ],
+    "generation_error": null,
+    "generation_seconds": 22.0
+  },
+  {
+    "id": "L1-06",
+    "lease": "data/Lease1.pdf",
+    "page": 1,
+    "question": "How long can guests stay before it violates the agreement, and what is the extra charge?",
+    "ground_truth": "Guests staying over 14 days violate the agreement, and additional monthly rent of $100.00 per person is due unless Management gave prior written consent.",
+    "evidence": "Occupancy by guests staying over 14 days will be considered in violation of this agreement and additional monthly rent of $100.00 per person shall be due",
+    "answer": "According to the agreement, guests staying over 14 days will be considered in violation of the agreement (Page 1). The extra charge for this is $100.00 per person, chargeable from the beginning date of the Agreement (Page 1).",
+    "contexts": [
+      "[Page 1]\n. Occupancy by guests staying over 14 days will be considered in violation of this agreement and additional monthly rent of $100.00 per person shall be due, chargeable from the beginning date of this Agreement, unless prior written consent is given",
+      "[Page 1]\n. Acts of guests in violation of this Agreement or Management's rales and regulations may be deemed by Management to be a breach by Resident.",
+      "[Page 3]\n. HOLDING OVER: Should the Resident hold over on the Properly after expiration of the term of this Agreement and with the consent of Management, the possession shall not be construed as a renewal for the same term, but shall be construed as a month",
+      "[Page 1]\n. Resident shall not use the Property or permit it to be used for any disorderly or unlawful purpose or in any manner so as to interfere with neighbors. Resident shall be responsible and fully liable for the conduct of his/her guests",
+      "[Page 5]\nMANAGEMENT (Authorized Representative) \nTHIS IS INTENDED TO BE A LEGALLY BINDING CONTRACT If not fiilK understood, please seek the athice of an attorney before signing \nResident’s Initials",
+      "[Page 4]\nor consent may be granted or withheld in the sole discretion of Management and/or may contain such conditions as Management deems appropriate and shall be effective only so long as Resident complies with such conditions"
+    ],
+    "generation_error": null,
+    "generation_seconds": 8.2
+  },
+  {
+    "id": "L1-07",
+    "lease": "data/Lease1.pdf",
+    "page": 2,
+    "question": "Which utilities is the Resident responsible for paying?",
+    "ground_truth": "The Resident pays all utilities, including water, sewage, garbage collection, cable TV, electricity, gas and local telephone service.",
+    "evidence": "Resident is responsible for payment of all utilities, to include water, sewage, garbage collection, cable TV, electricity, gas, local telephone service",
+    "answer": "The Resident is responsible for paying the following utilities: water, sewage, garbage collection, cable TV, electricity, gas, and local telephone service. (Page 2)",
+    "contexts": [
+      "[Page 2]\n(b) Utilities: Resident is responsible for payment of all utilities, to include water, sewage, garbage collection, cable TV, electricity, gas, local telephone service; even if the bills remain in Management's name",
+      "[Page 2]\n. Failing to pay the utility bills will be interpreted as a default and a violation of this Agreement. Any installation costs are the responsibility of Resident. Any wall jacks, telephone or cable installation shall remain with the Property",
+      "[Page 1]\n. Resident shall be responsible for damages caused by his negligence and that of his family or invitees and guests",
+      "[Page 2]\n. (m) Yard care: Resident will be responsible for maintaining the lawn, bushes, and trees in a neat and attractive manner",
+      "[Page 1]\n. or have performed, minor maintenance and repairs on the dwelling, therefore Management shall NOT be responsible for maintenance and repairs of the premises during the term of this Agreement or any extensions, unless otherwise provided for herein"
+    ],
+    "generation_error": null,
+    "generation_seconds": 6.6
+  },
+  {
+    "id": "L1-08",
+    "lease": "data/Lease1.pdf",
+    "page": 2,
+    "question": "Can vehicles be parked on the lawn?",
+    "ground_truth": "No. Vehicles shall not be parked on the lawn at any time, and non-operative vehicles are not permitted on the Property.",
+    "evidence": "Vehicles shall NOT be parked on lawn at any time",
+    "answer": "No, vehicles shall NOT be parked on the lawn at any time (Page 2).",
+    "contexts": [
+      "[Page 2]\n. (l) Vehicles: Vehicles shall NOT be parked on lawn at any time. Non-operative vehicles are not permitted on Property",
+      "[Page 2]\n. Any such non-operative vehicle may be removed by Management at the expense of Resident, for storage for public or private sale, at Management's option, and Resident shall have no right of recourse against Management thereafter",
+      "[Page 2]\n. (m) Yard care: Resident will be responsible for maintaining the lawn, bushes, and trees in a neat and attractive manner",
+      "[Page 3]\n. Resident shall be obligated to pay based on the balance of the rental agreement or the early termination requirement, whichever is greater",
+      "[Page 1]\n. Any appliance on premises at the signing of this Agreement shall be returned by Resident upon move-out in the same condition as at the signing of this Agreement. 5"
+    ],
+    "generation_error": null,
+    "generation_seconds": 3.2
+  },
+  {
+    "id": "L1-09",
+    "lease": "data/Lease1.pdf",
+    "page": 2,
+    "question": "How often must the Resident change the furnace filter?",
+    "ground_truth": "The Resident must change the furnace filter(s) monthly during the heating/cooling season.",
+    "evidence": "Resident shall change furnace filter(s) monthly during the heating/cooling season",
+    "answer": "The Resident must change the furnace filter(s) monthly during the heating/cooling season. (Page 2)",
+    "contexts": [
+      "[Page 2]\n. Any infestation shall constitute a default of this Agreement. (h) Furnace maintenance: Resident shall change furnace filter(s) monthly during the heating/cooling season",
+      "[Page 2]\n. (i) Smoke alarm: Resident shall keep smoke alarm (si and fire extinguisher tif provided) in working order including replacing the battery as needed",
+      "[Page 2]\n. Resident shall regularly add septic tank treatment, available at home supply stores, to the system to keep it operating properly and efficiently. Resident is prohibited from adding a garbage disposal to any house, which has a septic system.",
+      "[Page 2]\n. (c) Telephones: Resident shall obtain a home telephone and must supply Management with home and work telephone numbers immediately and agrees to immediately notify Management of any change of numbers during the term of this Agreement",
+      "[Page 3]\nrecovering the Property, and including the worth at the time of termination, or at the time of an award should a suit be instituted to enforce this provision, of the amount by which the unpaid rent for the balance of the term exceeds the amount of"
+    ],
+    "generation_error": null,
+    "generation_seconds": 4.6
+  },
+  {
+    "id": "L1-10",
+    "lease": "data/Lease1.pdf",
+    "page": 3,
+    "question": "What minimum liability coverage must the renter's insurance policy include?",
+    "ground_truth": "The renter's insurance policy must include liability coverage of at least $300,000.00.",
+    "evidence": "Said policy shall include liability coverage of $300,000.00 minimum",
+    "answer": "According to the context, the minimum liability coverage that the renter's insurance policy must include is $300,000.00 (Page 3).",
+    "contexts": [
+      "[Page 3]\n. Said policy shall include liability coverage of $300,000.00 minimum. 9. LEAD, ASBESTOS, MOLD AND/OR RADON: If Property was constructed prior to 1980 it may contain lead and/or asbestos containing materials",
+      "[Page 2]\n. (k) Water beds: Resident shall not have or keep any water bed in the dwelling without prior written permission of Management. A condition of approval is a waterbed insurance policy paid by Resident with Management listed as loss payee",
+      "[Page 3]\n. RENTERS INSURANCE: Resident agrees to purchase comprehensive insurance, known as a Renter's Insurance Policy, against all perils, including but not limited to insurance on personal property or property of other persons from protection of loss due",
+      "[Page 3]\nmanner allowed by law, without responsibility or liability therefore"
+    ],
+    "generation_error": null,
+    "generation_seconds": 4.9
+  },
+  {
+    "id": "L1-11",
+    "lease": "data/Lease1.pdf",
+    "page": 3,
+    "question": "Is the Resident allowed to sublet the property?",
+    "ground_truth": "Not without the prior written consent of Management. Any subletting that is granted does not release the Resident from their obligations.",
+    "evidence": "Resident may not sub-let Property or assign this Agreement without the prior written consent of Management",
+    "answer": "According to Page 3, the Resident may not sub-let the Property without the prior written consent of Management.",
+    "contexts": [
+      "[Page 1]\n. Resident shall not use the Property or permit it to be used for any disorderly or unlawful purpose or in any manner so as to interfere with neighbors. Resident shall be responsible and fully liable for the conduct of his/her guests",
+      "[Page 3]\n. 10. NO ASSIGNMENT OR SUBLETTING: Continued occupancy of the premises is a requirement. Resident may not sub-let Property or assign this Agreement without the prior written consent of Management",
+      "[Page 3]\n. Any subletting, if granted, shall not release Resident from their obligations outlined herein. 11. FIRE: If the Property is made uninhabitable by fire or other casualty, not the fault of Resident, this Agreement shall be voidable by either party",
+      "[Page 3]\n. If Resident abandons or vacates the Property, while in default of the payment of rent, Management may consider any property left on the Property to be abandoned and may dispose of same in any manner allowed by law, without responsibility or",
+      "[Page 3]\nmanner allowed by law, without responsibility or liability therefore",
+      "[Page 4]\n. (a) If to Resident, to the Property or the last known address of Resident; (b) If to Management, to the address as contained in Paragraph 3. 22"
+    ],
+    "generation_error": null,
+    "generation_seconds": 4.7
+  },
+  {
+    "id": "L1-12",
+    "lease": "data/Lease1.pdf",
+    "page": 3,
+    "question": "What rental rate applies if the Resident holds over after the term expires?",
+    "ground_truth": "Holding over is treated as a month to month tenancy, and rent is charged at a rate 50% higher than the Rental Rate.",
+    "evidence": "Rental Rate shall be charged at a rate 50% higher than the Rental Rate",
+    "answer": "According to the context, if the Resident holds over after the term expires, the rental rate is a month for the balance of the term (Page 3).",
+    "contexts": [
+      "[Page 3]\n. HOLDING OVER: Should the Resident hold over on the Properly after expiration of the term of this Agreement and with the consent of Management, the possession shall not be construed as a renewal for the same term, but shall be construed as a month",
+      "[Page 3]\nfor the balance of the term exceeds the amount of such rental loss which Resident proves could be reasonably avoided",
+      "[Page 3]\n. DEFAULT BY RESIDENT: Should Resident fail to pay any rent or other charges as and when due hereunder, or if Resident abandons the property or fails to perform any of its obligations hereunder, Management, at its option, may terminate all rights of",
+      "[Page 4]\n. Resident agrees that if he/she has falsified any statement in the rental application, Management has the right to terminate this Rental Agreement immediately and further agrees that Management shall be entitled to retain any performance fee and any"
+    ],
+    "generation_error": null,
+    "generation_seconds": 15.6
+  },
+  {
+    "id": "L1-13",
+    "lease": "data/Lease1.pdf",
+    "page": 3,
+    "question": "How long does the Resident have to cure a default after receiving notice?",
+    "ground_truth": "The Resident has 24 hours after notice to cure the default; otherwise Management may terminate all rights of the Resident.",
+    "evidence": "unless Resident, within 24 hours after notice thereof, shall cure such default",
+    "answer": "According to Page 3, the Resident has 24 hours to cure a default after receiving notice.",
+    "contexts": [
+      "[Page 3]\nat its option, may terminate all rights of Resident hereunder, unless Resident, within 24 hours after notice thereof, shall cure such default",
+      "[Page 3]\n. DEFAULT BY RESIDENT: Should Resident fail to pay any rent or other charges as and when due hereunder, or if Resident abandons the property or fails to perform any of its obligations hereunder, Management, at its option, may terminate all rights of",
+      "[Page 3]\n. Upon the adjudication of Resident in Bankruptcy, or if any facts contained in Resident's application are untrue or misleading, then, upon the happening of any of said events, Resident shall be in default hereunder and Management may, at its option,",
+      "[Page 3]\n. Management shall also have the right to remove, store or dispose of any of Resident's personal property remaining on the premises after the termination of this agreement",
+      "[Page 2]\n. Failing to pay the utility bills will be interpreted as a default and a violation of this Agreement. Any installation costs are the responsibility of Resident. Any wall jacks, telephone or cable installation shall remain with the Property"
+    ],
+    "generation_error": null,
+    "generation_seconds": 8.4
+  },
+  {
+    "id": "L1-14",
+    "lease": "data/Lease1.pdf",
+    "page": 3,
+    "question": "After how many days unoccupied may Management consider the property abandoned?",
+    "ground_truth": "Management may consider the Property abandoned when it is left unoccupied for more than seven (7) days while rent remains unpaid, without notice to Management.",
+    "evidence": "left unoccupied for more than seven (7) days while rent remains unpaid",
+    "answer": "According to the context, Management may consider the property abandoned after 7 days of unoccupancy while rent remains unpaid. (Page 3)",
+    "contexts": [
+      "[Page 3]\n. 15. ABANDONMENT: Anytime the Property is left unoccupied for more than seven (7) days while rent remains unpaid without notice to Management, Management may consider the Property abandoned",
+      "[Page 3]\n. During the last sixty (60) days of occupancy, or upon notification of intent to vacate, Management may place a sign on the Property and/or may install a lock-box and show the Property during reasonable hours",
+      "[Page 3]\n. If Resident abandons or vacates the Property, while in default of the payment of rent, Management may consider any property left on the Property to be abandoned and may dispose of same in any manner allowed by law, without responsibility or"
+    ],
+    "generation_error": null,
+    "generation_seconds": 7.0
+  },
+  {
+    "id": "L1-15",
+    "lease": "data/Lease1.pdf",
+    "page": 4,
+    "question": "Who pays attorney's fees if there is legal action to enforce the agreement?",
+    "ground_truth": "The prevailing party is entitled to all costs incurred in connection with the action, including reasonable attorney's fees.",
+    "evidence": "the prevailing party shall be entitled to all costs incurred in connection with such action including reasonable attorney's fees",
+    "answer": "The prevailing party pays all costs incurred in connection with the action, including reasonable attorney's fees (Page 4).",
+    "contexts": [
+      "[Page 4]\nconnection with such action including reasonable attorney's fees",
+      "[Page 4]\n. In the event that either Management or Resident brings legal action to enforce the terms hereof or relating to the rental Property, the prevailing party shall be entitled to all costs incurred in connection with such action including reasonable",
+      "[Page 4]\n. If this Agreement is not signed by all the Residents named herein and/or on rental application, the one(s) signing warrants that he or she has the authority and is acting as agent to sign for the other",
+      "[Page 1]\n. Management rents to Resident, and Resident rents from Management, property located at: Addressl6714 MOSSDALE BLVD.LANCASTER, State: California, Zip: 93535, the full legal description of which is the same as recorded with the Clerk of the Superior"
+    ],
+    "generation_error": null,
+    "generation_seconds": 5.1
+  },
+  {
+    "id": "L2-01",
+    "lease": "data/Lease2.pdf",
+    "page": 1,
+    "question": "Who is the landlord?",
+    "ground_truth": "The landlord is Marites M. Alicante.",
+    "evidence": "(MARITES M. ALICANTE), of legal age, single, Filipino",
+    "answer": "The LANDLORD is the owner of the HOUSE (FULLY FURNISHED) (Page 1). The LANDLORD agrees to lease-out the property to the TENANTS (Page 1). The LANDLORD has the right to enter the premises with due notice to the TENANTS (Page 3). The LANDLORD leases the property unto the TENANTS (Page 1). Therefore, the LANDLORD is the one who owns and leases the property.",
+    "contexts": [
+      "[Page 1]\n. WITNESSETH; That WHEREAS, the LANDLORD is the owner of HOUSE (FULLY FURNISHED), a residential property situated at Phase 1, Block 2-Lot 7, Magdalena Homes, Sto",
+      "[Page 1]\n. Tomas, Suibc, Zambales; WHEREAS, the LANDLORD agrees to lease-out the property to the TENANTS and the TENANTS is willing to lease the same; NOW THEREFORE, for and in consideration of the foregoing premises, the LANDLORD leases unto the TENANTS and",
+      "[Page 3]\n. LANDLORD’S RIGHT OF ENTRY: The LANDLORD or its authorized agent shall after giving due notice to the TENANTS shall have the right to enter the premises in the presence of the TENANTS or its representative at any reasonable hour to examine the same",
+      "[Page 2]\n. The next monthly payment for the house rental due to the TENANTS is on 16 August 2011 in the amount of TWENTY-TWO THOUSAND PESOS (PhP22,000.00). 5"
+    ],
+    "generation_error": null,
+    "generation_seconds": 12.6
+  },
+  {
+    "id": "L2-02",
+    "lease": "data/Lease2.pdf",
+    "page": 1,
+    "question": "How long is the lease term and what are its start and end dates?",
+    "ground_truth": "The lease term is three (3) months, from 16 July 2011 to 16 October 2011 inclusive.",
+    "evidence": "THREE (3) MONTHS, from 16 July 2011 to 16 October 2011 inclusive",
+    "answer": "The lease term is for 3 months. The start date is July 16, 2011, and the end date is October 16, 2011 (Page 1).",
+    "contexts": [
+      "[Page 1]\n. 2. TERM: This term of this lease agreement is for THREE (3) MONTHS, from 16 July 2011 to 16 October 2011 inclusive",
+      "[Page 3]\n. EXPIRATION OF LEASE: At the expiration of the term of this lease/rental agreement or cancellation thereof, as herein provided, the TENANTS will promptly deliver to the LANDLORD the leased premises with all corresponding keys and in as good and",
+      "[Page 1]\n. Upon its expiration, this agreement may be renewed under such terms and conditions as my be mutually agreed upon by both parties, written notice of intention to renew the lease shall be served to the LANDLORD not later than seven (7) days prior to",
+      "[Page 1]\n. It is hereby expressly agreed that if at any time the premises are used for other purposes, the LANDLORD shall have the right to rescind this contract without prejudice to its other rights under the law. 2",
+      "[Page 3]\n. 11. REPAIRS BY LANDLORD: Where a repair is the responsibility of the LANDLORD, TENANTS must notify LANDLORD with a written notice stating what item needs servicing or repair"
+    ],
+    "generation_error": null,
+    "generation_seconds": 6.8
+  },
+  {
+    "id": "L2-03",
+    "lease": "data/Lease2.pdf",
+    "page": 1,
+    "question": "How much is the monthly rent?",
+    "ground_truth": "The monthly rent is twenty-two thousand pesos (P 22,000.00), Philippine currency.",
+    "evidence": "PESOS: TWENTY-TWO THOUSAND (P 22,000.00)",
+    "answer": "The monthly rent is P 22,000.00 (Page 1). This amount is also confirmed on Page 2, where it is stated that the next monthly payment is also PhP22,000.00.",
+    "contexts": [
+      "[Page 2]\ntimes the monthly rent",
+      "[Page 1]\n. 3. LEASE/RENTAL RATE: The monthly rental rate for the leased premises shall be in PESOS: TWENTY-TWO THOUSAND (P 22,000.00), Philippine Currency. All rental payments shall be payable to the LANDLORD. 4",
+      "[Page 2]\n. The next monthly payment for the house rental due to the TENANTS is on 16 August 2011 in the amount of TWENTY-TWO THOUSAND PESOS (PhP22,000.00). 5"
+    ],
+    "generation_error": null,
+    "generation_seconds": 6.0
+  },
+  {
+    "id": "L2-04",
+    "lease": "data/Lease2.pdf",
+    "page": 1,
+    "question": "How much must the tenants pay in advance rent and security deposit upon signing, and by when?",
+    "ground_truth": "The tenants pay one month advance and two months security deposit, a total of sixty-six thousand pesos (P 66,000.00), on or before August 6, 2011.",
+    "evidence": "the sum of PESOS: SIXTY-SIX THOUSAND (P 66,000.00)",
+    "answer": "According to the context, the tenants must pay a one (1) month advance and two (2) months security deposit, equivalent to the rent for THREE (3) MONTHS, on or before August 6, 2011 (Page 1).",
+    "contexts": [
+      "[Page 1]\n. SECURITY DEPOSIT: That upon signing of this AGREEMENT, the TENANTS agrees to pay the one (1) month advance and two (2) months security deposit to the LANDLORD on or before August 6, 2011 in an amount equivalent to the rent for THREE (3) MONTHS or",
+      "[Page 2]\n. TENANT may not use said deposit for rent owed during the term of the agreement",
+      "[Page 2]\n. Within 21 days of the TENANT vacating the premises, LANDLORD shall furnish TENANTS a written statement indicating any amounts deducted from the security deposit and returning the balance to the TENANTS",
+      "[Page 1]\n. The security deposit shall not exceed two",
+      "[Page 3]\n. Non-compliance with the terms of this clause by the TENANTS will give the LANDLORD the right, at the latter's option, to refuse to accept the delivery of the premises and compel the TENANTS to pay rent therefrom at the same rate plus Twenty Five"
+    ],
+    "generation_error": null,
+    "generation_seconds": 7.8
+  },
+  {
+    "id": "L2-05",
+    "lease": "data/Lease2.pdf",
+    "page": 1,
+    "question": "How much notice must the tenants give if they want to renew the lease?",
+    "ground_truth": "Written notice of intention to renew must be served to the landlord not later than seven (7) days before the expiry date.",
+    "evidence": "not later than seven (7) days prior to the expiry date",
+    "answer": "According to Page 1, written notice of intention to renew the lease must be served to the LANDLORD not later than seven (7) days prior to the expiration of the agreement.",
+    "contexts": [
+      "[Page 1]\n. Upon its expiration, this agreement may be renewed under such terms and conditions as my be mutually agreed upon by both parties, written notice of intention to renew the lease shall be served to the LANDLORD not later than seven (7) days prior to",
+      "[Page 3]\n. TENANTS must give LANDLORD a reasonable opportunity to service or repair said item. TENANTS acknowledges that rent will not be withheld unless a written notice has been served on LANDLORD giving LANDLORD a reasonable time to fix said item",
+      "[Page 3]\n. If the work to be performed requires the cooperation of TENANTS to perform certain tasks, then those tasks shall be performed upon serving 24 hours written notice by LANDLORD",
+      "[Page 3]\n. 11. REPAIRS BY LANDLORD: Where a repair is the responsibility of the LANDLORD, TENANTS must notify LANDLORD with a written notice stating what item needs servicing or repair"
+    ],
+    "generation_error": null,
+    "generation_seconds": 6.0
+  },
+  {
+    "id": "L2-06",
+    "lease": "data/Lease2.pdf",
+    "page": 2,
+    "question": "Within how many days after the tenants vacate must the landlord account for the security deposit?",
+    "ground_truth": "Within 21 days of the tenant vacating, the landlord must furnish a written statement of any deductions from the security deposit and return the balance.",
+    "evidence": "Within 21 days of the TENANT vacating the premises",
+    "answer": "According to the context, the landlord must account for the security deposit within 21 days of the tenant vacating the premises (Page 2).",
+    "contexts": [
+      "[Page 2]\n. Within 21 days of the TENANT vacating the premises, LANDLORD shall furnish TENANTS a written statement indicating any amounts deducted from the security deposit and returning the balance to the TENANTS",
+      "[Page 3]\n. If the work performed requires that TENANTS temporarily vacate the unit, then TENANTS shall vacate for this temporary period upon being served a 7 days notice by LANDLORD",
+      "[Page 2]\n. After all the TENANTS have vacated, leaving the premises vacant, the LANDLORD may use the security deposit for the cleaning of the premises, any unusual wear and tear to the premises or common areas, non-payment of utilities and any or other",
+      "[Page 3]\n. The same penalty shall be imposed in case the TENANTS fail to leave the premises after the expiration of this House (Fully Furnished) Lease/Rental Agreement or termination for any reason whatsoever. 16"
+    ],
+    "generation_error": null,
+    "generation_seconds": 4.9
+  },
+  {
+    "id": "L2-07",
+    "lease": "data/Lease2.pdf",
+    "page": 2,
+    "question": "Can the tenant use the security deposit to cover rent owed during the lease?",
+    "ground_truth": "No. The tenant may not use the deposit for rent owed during the term of the agreement.",
+    "evidence": "TENANT may not use said deposit for rent owed during the term of the agreement",
+    "answer": "No, the tenant may not use the security deposit for rent owed during the term of the agreement (Page 2). The security deposit is intended for the landlord's use after the tenant has vacated the premises (Page 2). The tenant's payment of the security deposit is a one-time payment, not a recurring payment for rent (Page 1). The tenant's obligation to pay rent is separate from the security deposit (Page 1). The security deposit is not a substitute for rent payments (Page 2).",
+    "contexts": [
+      "[Page 2]\n. TENANT may not use said deposit for rent owed during the term of the agreement",
+      "[Page 2]\n. After all the TENANTS have vacated, leaving the premises vacant, the LANDLORD may use the security deposit for the cleaning of the premises, any unusual wear and tear to the premises or common areas, non-payment of utilities and any or other",
+      "[Page 1]\n. SECURITY DEPOSIT: That upon signing of this AGREEMENT, the TENANTS agrees to pay the one (1) month advance and two (2) months security deposit to the LANDLORD on or before August 6, 2011 in an amount equivalent to the rent for THREE (3) MONTHS or",
+      "[Page 3]\nas to render the leased premises during the term substantially unfit for use and occupation of the TENANTS, then this lease contract may be terminated without compensation by the LANDLORD or by the TENANTS by notice in writing to the other"
+    ],
+    "generation_error": null,
+    "generation_seconds": 12.6
+  },
+  {
+    "id": "L2-08",
+    "lease": "data/Lease2.pdf",
+    "page": 2,
+    "question": "Are the tenants allowed to sublease the premises?",
+    "ground_truth": "No, not without the landlord's written approval. The tenants may not sublet the premises or assign their rights to anyone else.",
+    "evidence": "The TENANTS shall not directly or indirectly sublet",
+    "answer": "No, the tenants are not allowed to sublease the premises. According to the contract, the tenants \"shall not directly or indirectly sublet, allow or permit the leased premises to be occupied in whole or in part by any person, form or corporation\" (Page 2).",
+    "contexts": [
+      "[Page 1]\n. Tomas, Suibc, Zambales; WHEREAS, the LANDLORD agrees to lease-out the property to the TENANTS and the TENANTS is willing to lease the same; NOW THEREFORE, for and in consideration of the foregoing premises, the LANDLORD leases unto the TENANTS and",
+      "[Page 2]\n. SUB-LEASE: The TENANTS shall not directly or indirectly sublet, allow or permit the leased premises to be occupied in whole or in part by any person, form or corporation, neither shall the TENANTS assign its rights hereunder to any other person or",
+      "[Page 1]\nthe LANDLORD leases unto the TENANTS and the TENANTS hereby accepts from the LANDLORD the LEASED premises, subject to the following: TERMS AND CONDITIONS 1",
+      "[Page 3]\n. Non-compliance with the terms of this clause by the TENANTS will give the LANDLORD the right, at the latter's option, to refuse to accept the delivery of the premises and compel the TENANTS to pay rent therefrom at the same rate plus Twenty Five",
+      "[Page 3]\n. LANDLORD’S RIGHT OF ENTRY: The LANDLORD or its authorized agent shall after giving due notice to the TENANTS shall have the right to enter the premises in the presence of the TENANTS or its representative at any reasonable hour to examine the same"
+    ],
+    "generation_error": null,
+    "generation_seconds": 8.3
+  },
+  {
+    "id": "L2-09",
+    "lease": "data/Lease2.pdf",
+    "page": 2,
+    "question": "What can the landlord do if the tenants default on rent payment?",
+    "ground_truth": "The landlord may terminate the contract and eject the tenants, and may padlock the premises when the tenants are in default of payment for one (1) month.",
+    "evidence": "the LANDLORD at its option may terminate this contract and eject the TENANTS",
+    "answer": "The landlord can terminate the contract and eject the tenants (Page 2). The landlord can also padlock the premises if the tenants are in default of payment for one month (Page 2). The landlord may forfeit the rental deposit or advances given by the landlord (Page 2). The landlord can rescind the contract without prejudice to its other rights under the law if the premises are used for other purposes (Page 1).",
+    "contexts": [
+      "[Page 2]\n. 5. DEFAULT PAYMENT: In case of default by the TENANTS in the payment of the rent, such as when the checks are dishonored or delay in payment, the LANDLORD at its option may terminate this contract and eject the TENANTS",
+      "[Page 2]\n. The LANDLORD has the right to padlock the premises when the TENANTS is in default of payment for One (1) month and may forfeit whatever rental deposit or advances have been given by the LANDLORD. 6",
+      "[Page 2]\n. TENANT may not use said deposit for rent owed during the term of the agreement",
+      "[Page 2]\nany other place where they can be viewed by other residents or by the general public",
+      "[Page 1]\n. It is hereby expressly agreed that if at any time the premises are used for other purposes, the LANDLORD shall have the right to rescind this contract without prejudice to its other rights under the law. 2"
+    ],
+    "generation_error": null,
+    "generation_seconds": 10.6
+  },
+  {
+    "id": "L2-10",
+    "lease": "data/Lease2.pdf",
+    "page": 2,
+    "question": "How long can a person stay before being considered an unauthorized occupant?",
+    "ground_truth": "Any person staying 14 days cumulative or longer without the landlord's written consent is considered to be occupying the premises in violation of the agreement.",
+    "evidence": "Any person staying 14 days cumulative or longer",
+    "answer": "According to the context, a person can stay for 14 days cumulative or longer without the LANDLORD'S written consent before being considered an unauthorized occupant. (Page 2)",
+    "contexts": [
+      "[Page 2]\n. Any person staying 14 days cumulative or longer, without the LANDLORD'S written consent, shall be considered as occupying the premises in violation of this agreement. 8",
+      "[Page 2]\n. 7. OCCUPANTS: The premises shall not be occupied by any person other than those designated above as TENANTS with the exception of the following named persons:",
+      "[Page 3]\n. The same penalty shall be imposed in case the TENANTS fail to leave the premises after the expiration of this House (Fully Furnished) Lease/Rental Agreement or termination for any reason whatsoever. 16",
+      "[Page 3]\n. If the work performed requires that TENANTS temporarily vacate the unit, then TENANTS shall vacate for this temporary period upon being served a 7 days notice by LANDLORD",
+      "[Page 1]\n. SECURITY DEPOSIT: That upon signing of this AGREEMENT, the TENANTS agrees to pay the one (1) month advance and two (2) months security deposit to the LANDLORD on or before August 6, 2011 in an amount equivalent to the rent for THREE (3) MONTHS or"
+    ],
+    "generation_error": null,
+    "generation_seconds": 6.1
+  },
+  {
+    "id": "L2-11",
+    "lease": "data/Lease2.pdf",
+    "page": 2,
+    "question": "How much advance notice must the landlord give before entering to inspect the premises?",
+    "ground_truth": "The landlord may enter and inspect during normal business hours upon reasonable advance notice of at least 24 hours to the tenants.",
+    "evidence": "upon reasonable advance notice of at least 24 hours to TENANTS",
+    "answer": "According to Page 2, the LANDLORD must give at least 24 hours of advance notice to TENANTS before entering to inspect the premises.",
+    "contexts": [
+      "[Page 2]\n. 10. LANDLORD'S RIGHT OF ENTRY: LANDLORD may enter and inspect the premises during normal business hours and upon reasonable advance notice of at least 24 hours to TENANTS. LANDLORD is permitted to make all alterations, repairs and maintenance that",
+      "[Page 3]\n. LANDLORD’S RIGHT OF ENTRY: The LANDLORD or its authorized agent shall after giving due notice to the TENANTS shall have the right to enter the premises in the presence of the TENANTS or its representative at any reasonable hour to examine the same",
+      "[Page 2]\n. 8. CONDITION OF PREMISES: TENANTS acknowledges that the premises have been inspected",
+      "[Page 1]\n. SECURITY DEPOSIT: That upon signing of this AGREEMENT, the TENANTS agrees to pay the one (1) month advance and two (2) months security deposit to the LANDLORD on or before August 6, 2011 in an amount equivalent to the rent for THREE (3) MONTHS or",
+      "[Page 3]\n. TENANTS must give LANDLORD a reasonable opportunity to service or repair said item. TENANTS acknowledges that rent will not be withheld unless a written notice has been served on LANDLORD giving LANDLORD a reasonable time to fix said item"
+    ],
+    "generation_error": null,
+    "generation_seconds": 5.2
+  },
+  {
+    "id": "L2-12",
+    "lease": "data/Lease2.pdf",
+    "page": 3,
+    "question": "How much notice is given if the tenants must temporarily vacate for repair work, and how are they compensated?",
+    "ground_truth": "The tenants must vacate upon being served a 7 days notice, and are compensated only by a corresponding reduction in rent for the days they were displaced.",
+    "evidence": "upon being served a 7 days notice by LANDLORD",
+    "answer": "According to the context, if the work performed requires that TENANTS temporarily vacate the unit, they must vacate upon being served a 7 days notice by LANDLORD (Page 3). There is no mention of compensation for the temporary vacate.",
+    "contexts": [
+      "[Page 3]\n. If the work performed requires that TENANTS temporarily vacate the unit, then TENANTS shall vacate for this temporary period upon being served a 7 days notice by LANDLORD",
+      "[Page 3]\n. TENANTS must give LANDLORD a reasonable opportunity to service or repair said item. TENANTS acknowledges that rent will not be withheld unless a written notice has been served on LANDLORD giving LANDLORD a reasonable time to fix said item",
+      "[Page 3]\n. If the work to be performed requires the cooperation of TENANTS to perform certain tasks, then those tasks shall be performed upon serving 24 hours written notice by LANDLORD",
+      "[Page 3]\n. 11. REPAIRS BY LANDLORD: Where a repair is the responsibility of the LANDLORD, TENANTS must notify LANDLORD with a written notice stating what item needs servicing or repair",
+      "[Page 1]\n. It is hereby expressly agreed that if at any time the premises are used for other purposes, the LANDLORD shall have the right to rescind this contract without prejudice to its other rights under the law. 2"
+    ],
+    "generation_error": null,
+    "generation_seconds": 7.2
+  },
+  {
+    "id": "L2-13",
+    "lease": "data/Lease2.pdf",
+    "page": 3,
+    "question": "Which utilities do the tenants pay for?",
+    "ground_truth": "The tenants pay for electric consumption, cable TV, water, association dues and other public services and utilities.",
+    "evidence": "The TENANTS shall pay for its electric consumption, cable TV, water, association dues and other public services and utilities",
+    "answer": "According to the context, the tenants pay for the following utilities:\n\n* Electric consumption (Page 3)\n* Cable TV (Page 3)\n* Water (Page 3)\n\nNote: The tenants also pay for association dues and other public services and utilities, but the specific types are not specified.",
+    "contexts": [
+      "[Page 3]\n. 12. PUBLIC UTILITIES: The TENANTS shall pay for its electric consumption, cable TV, water, association dues and other public services and utilities during the duration of the lease/rent. 13",
+      "[Page 2]\nareas, non-payment of utilities and any or other amounts owed pursuant to the lease agreement",
+      "[Page 2]\n. TENANTS promises to keep the premises in a neat and sanitary condition and to immediately reimburse landlord for any sums necessary to repair any item, fixture or appurtenance that needed service due to TENANT'S, or TENANT'S invitee, misuse or",
+      "[Page 2]\n. After all the TENANTS have vacated, leaving the premises vacant, the LANDLORD may use the security deposit for the cleaning of the premises, any unusual wear and tear to the premises or common areas, non-payment of utilities and any or other"
+    ],
+    "generation_error": null,
+    "generation_seconds": 7.2
+  },
+  {
+    "id": "L2-14",
+    "lease": "data/Lease2.pdf",
+    "page": 3,
+    "question": "What penalty applies if the tenants fail to leave after the lease expires?",
+    "ground_truth": "The tenants must pay rent at the same rate plus twenty five (25) percent as a penalty until they comply.",
+    "evidence": "at the same rate plus Twenty Five (25) % thereof as penalty",
+    "answer": "The penalty for tenants failing to leave after the lease expires is the same penalty as for any other reason of termination. (Page 3)",
+    "contexts": [
+      "[Page 3]\n. The same penalty shall be imposed in case the TENANTS fail to leave the premises after the expiration of this House (Fully Furnished) Lease/Rental Agreement or termination for any reason whatsoever. 16",
+      "[Page 3]\n. EXPIRATION OF LEASE: At the expiration of the term of this lease/rental agreement or cancellation thereof, as herein provided, the TENANTS will promptly deliver to the LANDLORD the leased premises with all corresponding keys and in as good and",
+      "[Page 3]\nas to render the leased premises during the term substantially unfit for use and occupation of the TENANTS, then this lease contract may be terminated without compensation by the LANDLORD or by the TENANTS by notice in writing to the other",
+      "[Page 1]\n. It is hereby expressly agreed that if at any time the premises are used for other purposes, the LANDLORD shall have the right to rescind this contract without prejudice to its other rights under the law. 2",
+      "[Page 3]\n. LANDLORD’S RIGHT OF ENTRY: The LANDLORD or its authorized agent shall after giving due notice to the TENANTS shall have the right to enter the premises in the presence of the TENANTS or its representative at any reasonable hour to examine the same"
+    ],
+    "generation_error": null,
+    "generation_seconds": 4.9
+  },
+  {
+    "id": "L2-15",
+    "lease": "data/Lease2.pdf",
+    "page": 4,
+    "question": "On what date and where did the parties sign the agreement?",
+    "ground_truth": "The parties signed on 19 July 2011 at Olongapo City, Philippines.",
+    "evidence": "affixed their signatures on 19 July 2011 at Olongapo City, Philippines",
+    "answer": "The parties signed the agreement on 19 July 2011 at Olongapo City, Philippines. (Page 4)",
+    "contexts": [
+      "[Page 3]\nor agreements that may have been made by either party",
+      "[Page 4]\n. IN WITNESS WHEREOF, parties herein affixed their signatures on 19 July 2011 at Olongapo City, Philippines.",
+      "[Page 3]\n. ENTIRE AGREEMENT: The foregoing agreement, including any attachments incorporated by reference, constitute the entire agreement between the parties and supersedes any oral or written representations or agreements that may have been made by either",
+      "[Page 4]\n. WITNESS MY HAND AND SEAL, on the date and place first above written.",
+      "[Page 1]\nLANDLORD not later than seven (7) days prior to the expiry date of the period herein agreed upon",
+      "[Page 3]\n. 11. REPAIRS BY LANDLORD: Where a repair is the responsibility of the LANDLORD, TENANTS must notify LANDLORD with a written notice stating what item needs servicing or repair"
+    ],
+    "generation_error": null,
+    "generation_seconds": 3.9
+  }
+]

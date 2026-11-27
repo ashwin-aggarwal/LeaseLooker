@@ -1,0 +1,15 @@
+# Runs the Streamlit app locally on http://localhost:8501.
+# Ollama itself runs on your host machine, not in this container.
+services:
+  leaselooker:
+    build: .
+    image: leaselooker:local
+    ports:
+      # Bound to localhost only, so the app is not exposed to your network.
+      - "127.0.0.1:8501:8501"
+    environment:
+      PROVIDER: ollama
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      # Makes host.docker.internal resolve on Linux too.
+      - "host.docker.internal:host-gateway"

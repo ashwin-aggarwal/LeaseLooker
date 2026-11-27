@@ -20,14 +20,16 @@ print("=" * 70)
 print("DEBUG SCRIPT - Testing RAG System")
 print("=" * 70)
 
-# Check API key
-if not os.environ.get('OPENAI_API_KEY'):
+from config import PROVIDER
+
+# The OpenAI provider needs a key; the default Ollama provider does not
+if PROVIDER == "openai" and not os.environ.get('OPENAI_API_KEY'):
     print("\n❌ ERROR: OPENAI_API_KEY not set!")
     print("\nSet it with:")
     print("  export OPENAI_API_KEY='sk-...'")
     sys.exit(1)
 
-print(f"\n✅ API Key found: {os.environ['OPENAI_API_KEY'][:20]}...")
+print(f"\n🔌 Provider: {PROVIDER}")
 print(f"📄 PDF: {pdf_path}")
 print(f"❓ Question: {question}")
 
