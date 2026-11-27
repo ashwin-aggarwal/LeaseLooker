@@ -173,30 +173,6 @@ python eval/run_ragas.py      # needs Ollama with both models pulled
 
 `eval/qa_set.json` holds 30 question and ground-truth pairs (15 per lease), each with a page number and a verbatim evidence quote from that page.
 
-## 📁 Project Structure
-
-```
-LeaseLooker/
-├── app.py                 # Streamlit app
-├── LeaseRAG.py            # Core hybrid RAG system
-├── config.py              # Provider, models, chunking, prompt
-├── Testrag.py             # Sample-question and interactive test script
-├── debug_query.py         # Debug utility
-├── requirements.txt       # App dependencies
-├── requirements-eval.txt  # Extra dependencies for the evaluation
-├── Dockerfile
-├── docker-compose.yml
-├── data/                  # Two sample leases
-└── eval/
-    ├── qa_set.json        # 30 questions with ground truth and page numbers
-    ├── check_qa_set.py    # Verifies the ground truth against the PDFs
-    ├── run_ragas.py       # RAGAS evaluation on local models
-    ├── token_cost.py      # Token saving estimate
-    ├── results.csv        # Per-question RAGAS scores
-    ├── token_cost.csv     # Per-question token estimates
-    └── results.md         # Summary of both
-```
-
 ## 🔧 Configuration
 
 Edit `config.py` to customize:
